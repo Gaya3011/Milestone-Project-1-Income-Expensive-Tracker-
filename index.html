@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple income and expense tracker">
+  <title>PennyTrack | Income & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">PennyTrack</a>
+      <button id="themeToggle" class="button button-outline" type="button" aria-label="Toggle dark mode">☾ Theme</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">PERSONAL FINANCE</p>
+      <h1>Know where your money goes.</h1>
+      <p class="muted">Record your income and expenses and keep your budget clear.</p>
+    </section>
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card income-card"><span>Total income</span><strong id="totalIncome">₹0.00</strong></article>
+      <article class="summary-card expense-card"><span>Total expenses</span><strong id="totalExpense">₹0.00</strong></article>
+      <article class="summary-card balance-card"><span>Available balance</span><strong id="balance">₹0.00</strong></article>
+    </section>
+    <div class="content-grid">
+      <section class="panel">
+        <h2>Add a transaction</h2>
+        <form id="transactionForm" novalidate>
+          <label for="description">Description</label>
+          <input id="description" name="description" type="text" placeholder="e.g. Monthly allowance" required>
+          <label for="amount">Amount (₹)</label>
+          <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+          <label for="type">Transaction type</label>
+          <select id="type" name="type" required><option value="income">Income</option><option value="expense">Expense</option></select>
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="Allowance">Allowance</option><option value="Food">Food</option><option value="Travel">Travel</option><option value="Education">Education</option><option value="Shopping">Shopping</option><option value="Other">Other</option>
+          </select>
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+          <p id="formMessage" class="form-message" role="alert"></p>
+          <button class="button button-primary full" type="submit">Add transaction</button>
+        </form>
+      </section>
+      <section class="panel transactions-panel">
+        <div class="section-heading"><div><h2>Recent transactions</h2><p class="muted">Your complete activity</p></div>
+          <button id="exportBtn" class="button button-outline" type="button">Export CSV</button>
+        </div>
+        <div class="filter-row">
+          <label class="sr-only" for="filterType">Filter transactions</label>
+          <select id="filterType"><option value="all">All transactions</option><option value="income">Income only</option><option value="expense">Expenses only</option></select>
+        </div>
+        <ul id="transactionList" class="transaction-list"></ul>
+        <p id="emptyState" class="empty-state">No transactions yet. Add your first entry to get started.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><p>Made for smarter everyday money decisions.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
